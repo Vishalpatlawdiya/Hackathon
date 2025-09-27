@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>IdeaHub - Micro Forum</title>
+</head>
+<body>
+<h1>Most Discussed Idea</h1>
+<div th:if="${mostDiscussed != null}">
+    <h2 th:text="${mostDiscussed.title}"></h2>
+    <p th:text="${mostDiscussed.description}"></p>
+    <p>Upvotes: <span th:text="${mostDiscussed.upvotes}"></span> | Comments: <span th:text="${mostDiscussed.commentCount}"></span></p>
+</div>
+
+<hr>
+
+<h2>All Ideas</h2>
+<div th:each="idea : ${ideas}">
+    <h3 th:text="${idea.title}"></h3>
+    <p th:text="${idea.description}"></p>
+    <p>Upvotes: <span th:text="${idea.upvotes}"></span> | Comments: <span th:text="${idea.commentCount}"></span></p>
+
+    <form th:action="@{'/ideas/' + ${idea.id} + '/upvote'}" method="post">
+        <button type="submit">Upvote</button>
+    </form>
+    <hr>
+</div>
+
+<a href="/ideas/create">Create New Idea</a>
+</body>
+</html>

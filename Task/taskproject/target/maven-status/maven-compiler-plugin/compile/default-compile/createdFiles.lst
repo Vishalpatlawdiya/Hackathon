@@ -1,0 +1,5 @@
+com\vp\taskproject\IdeaRepository.class
+com\vp\taskproject\Idea.class
+com\vp\taskproject\IdeaController.class
+com\vp\taskproject\ServletInitializer.class
+com\vp\taskproject\TaskprojectApplication.class
